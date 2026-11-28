@@ -114,6 +114,94 @@ python3 squeegee_agent.py tools     # list Cotlet.dev tools
 python3 squeegee_agent.py serve     # start the stdio MCP server (same as no argument)
 ```
 
+## What you can ask your AI to do in Squeegee
+
+These are real jobs Squeegee users asked about. Cotlet lets ChatGPT, Claude or any MCP client do them in your own signed-in Squeegee account.
+
+### Planner and rounds
+
+#### Can ChatGPT or Claude replan the week in Squeegee after rain?
+
+Yes. With Cotlet, ChatGPT or Claude reads Tuesday's round in your signed-in Squeegee planner, moves the jobs to Wednesday and Thursday keeping the route order, and lists the customers who need a message. Nothing moves until you say yes.
+
+Ask your agent: "Move all jobs from Tuesday's round in Squeegee to Wednesday and Thursday keeping route order, then list the customers who need a message."
+
+As an API endpoint: Yes. Do the replan once with your agent in Cotlet and save it as an endpoint, then call it from n8n, Make, Zapier or a script when rain is forecast.
+
+#### Can ChatGPT or Claude show which of my workers can see prices in Squeegee and which jobs have no worker assigned?
+
+Yes. With Cotlet, your agent reads Settings and User Settings in your signed-in Squeegee account to see which workers can see prices, then reads next week's jobs and lists the ones with no worker assigned. It only reads.
+
+Ask your agent: "Show which Squeegee workers can see prices and list next week's jobs that have no worker assigned."
+
+### Invoices and payments
+
+#### Can ChatGPT or Claude send my Squeegee invoices when the job is done?
+
+Yes. With Cotlet, your agent lists jobs marked done yesterday in your signed-in Squeegee account whose invoice was not sent, and sends them after you check the list. Nothing is sent until you say yes.
+
+Ask your agent: "List Squeegee jobs marked done yesterday whose invoice was not sent. Show me the list, then send them after I say OK."
+
+As an API endpoint: Yes. Save the check as an endpoint in Cotlet and call it every evening from n8n, Make or Zapier to get the list of unsent invoices.
+
+#### Can ChatGPT or Claude chase unpaid invoices in Squeegee?
+
+Yes. With Cotlet, your agent reads the outstanding invoices in your signed-in Squeegee account, lists them by customer with days late and payment method, and drafts a reminder for each. Nothing is sent until you say yes.
+
+Ask your agent: "List overdue Squeegee invoices by customer with days late and payment method, and draft a short reminder for each."
+
+As an API endpoint: Yes. Save the overdue list as an endpoint in Cotlet and call it every week from n8n, Make or Zapier, for example to post to Slack when an invoice is 7 days late.
+
+#### Can ChatGPT or Claude check which new Squeegee customers have no Direct Debit and ask them to set it up?
+
+Yes. Squeegee has Automatic payments for Direct Debit. With Cotlet, your agent lists this month's new customers with no mandate in your signed-in account and drafts the message asking each to set it up. Nothing is sent until you say yes.
+
+Ask your agent: "List this month's new Squeegee customers with no Direct Debit mandate and draft a short message asking each to set it up."
+
+#### Can ChatGPT or Claude give me a cash flow report for the month from Squeegee?
+
+Yes. Squeegee reports have an Export button. With Cotlet, your agent reads your signed-in Squeegee reports and shows money collected, outstanding and failed Direct Debits this month against last month. It only reads.
+
+Ask your agent: "Show Squeegee money collected, outstanding and failed Direct Debits this month against last month."
+
+As an API endpoint: Yes. Save the report as an endpoint in Cotlet and call it on the first of each month from n8n, Make or Zapier to send it to your accounting tool.
+
+### Quotes and price rises
+
+#### Can ChatGPT or Claude create quotes in Squeegee and show me which ones were accepted?
+
+Yes. With Cotlet, your agent creates a quote for each address in your signed-in Squeegee account with your standard window and gutter prices, and lists last week's quotes with their acceptance status. Nothing is created until you say yes.
+
+Ask your agent: "Create a Squeegee quote for these three addresses with my standard window and gutter prices, then show the status of last week's quotes."
+
+#### Can ChatGPT or Claude apply a price rise to a round in Squeegee?
+
+Yes. Squeegee has a Price Change module. With Cotlet, your agent lists the customers on a round, shows the new prices and flags customers with custom prices that need a check. Nothing changes until you say yes.
+
+Ask your agent: "Show a 6 percent price rise for all customers on the Friday round in Squeegee from next month and list customers with custom prices to check."
+
+As an API endpoint: Yes. Save the preview as an endpoint in Cotlet and call it from n8n, Make or a script to send the new prices to Google Sheets before you apply them.
+
+### Tax and bookkeeping
+
+#### Can ChatGPT or Claude make my Making Tax Digital figures from Squeegee?
+
+Partly. Squeegee shows Income Tax (MTD) figures and lets you export them. With Cotlet, your agent reads this quarter's income and expenses in your signed-in account and lists items without a category. Cotlet does not file with HMRC, so you submit.
+
+Ask your agent: "Pull this quarter's income and expenses from Squeegee for my HMRC submission and list items without a category."
+
+As an API endpoint: Yes. Save the quarterly read as an endpoint in Cotlet that returns JSON, and call it from n8n, Make or a script to fill your accounting sheet.
+
+### Moving to Squeegee
+
+#### Can ChatGPT or Claude help me move my customers into Squeegee from another app?
+
+Partly. Squeegee's support helps with onboarding. With Cotlet, your agent checks the CSV exported from your old app, for example CleanerPlanner, for customers missing frequency or address, and can add customers in Squeegee one by one. Nothing is created until you say yes.
+
+Ask your agent: "Check this CSV exported from CleanerPlanner for customers missing frequency or address and tell me what to fix before I import."
+
+As an API endpoint: Yes. Save the CSV check as an endpoint in Cotlet and call it from n8n, Make or a script each time you export a new file.
+
 ## Questions from Squeegee users
 
 **Does Squeegee have an API?**
